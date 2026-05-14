@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Presupuesto - PixelLab</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+    <div class="container">
+        <form id="formMarketing">
+            <header>
+                <h1>Calculadora de Presupuesto Digital</h1>
+                <p class="subtitle">PixelLab · Agencia de Marketing</p>
+            </header>
+
+            <div class="field">
+                <label for="cliente">Nombre del cliente</label>
+                <input type="text" id="cliente" placeholder="Ej: Luis González">
+            </div>
+
+            <div class="field">
+                <label for="presupuesto">Presupuesto mensual total (CLP)</label>
+                <input type="number" id="presupuesto" placeholder="Ej: 500000">
+            </div>
+
+            <div class="table-header" style="display: flex; justify-content: space-between; font-weight: bold; color: #1a3a63; margin-bottom: 10px; padding: 0 5px;">
+                <span style="flex: 3;">Canal</span>
+                <span style="flex: 1; text-align: center;">% Asignado</span>
+                <span style="flex: 1; text-align: center;">CPC (CLP)</span>
+            </div>
+
+            <div class="canal-row">
+                <input type="text" class="canal-nombre" value="Google Ads" readonly>
+                <input type="number" class="canal-porcentaje" placeholder="35">
+                <input type="number" class="canal-cpc" placeholder="350">
+            </div>
+
+            <div class="canal-row">
+                <input type="text" class="canal-nombre" value="Facebook Ads" readonly>
+                <input type="number" class="canal-porcentaje" placeholder="20">
+                <input type="number" class="canal-cpc" placeholder="180">
+            </div>
+
+            <div class="canal-row">
+                <input type="text" class="canal-nombre" value="Instagram Ads" readonly>
+                <input type="number" class="canal-porcentaje" placeholder="20">
+                <input type="number" class="canal-cpc" placeholder="200">
+            </div>
+
+            <div class="canal-row">
+                <input type="text" class="canal-nombre" value="TikTok Ads" readonly>
+                <input type="number" class="canal-porcentaje" placeholder="15">
+                <input type="number" class="canal-cpc" placeholder="150">
+            </div>
+
+            <div class="canal-row">
+                <input type="text" class="canal-nombre" value="Email Marketing" readonly>
+                <input type="number" class="canal-porcentaje" placeholder="10">
+                <input type="number" class="canal-cpc" placeholder="50">
+            </div>
+
+            <div class="suma-bar">
+                <span>Suma actual de asignaciones:</span>
+                <span id="sumaTotal">0%</span>
+            </div>
+
+            <button type="button" id="btnCalcular">Calcular distribución</button>
+
+            <div id="errorBox" class="error-list" style="display: none;">
+                <h4>Corrige los siguientes errores:</h4>
+                <ul id="listaErrores"></ul>
+            </div>
+
+            <div id="resultadoFinal" style="margin-top: 20px;"></div>
+        </form>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
